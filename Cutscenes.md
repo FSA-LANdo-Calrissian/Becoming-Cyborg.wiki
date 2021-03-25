@@ -45,7 +45,7 @@ The values that say "should be this.xyz" is because the minimap relies on this n
 
 Functions after these helper functions are user generated and control the logic of the cutscene. If there's dialogue, you should call freeze and then transition into the dialogue scene. The dialogue scene should be a separate scene entirely. In order to make and use this function, you will need to import it and call it at the appropriate place in your FgScene.
 
-Example: ![http://prntscr.com/10vejc7](http://prntscr.com/10vejc7)
+Example: [Picture](http://prntscr.com/10vejc7)
 
 After you're done making your function and calling it, at the end of the scene logic - if there's any dialogue, you need to launch into a dialogue scene.
 
