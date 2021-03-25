@@ -57,7 +57,7 @@ Example: [Picture](http://prntscr.com/10venbl)
 
 In the create function of that launched scene, you will need to object destructure all arguments and set them as variables to use in your scene. Then you just need to make logic for the scene. 
 
-Example: ![http://prntscr.com/10vegxk]([Picture](http://prntscr.com/10vegxk))
+Example: [Picture](http://prntscr.com/10vegxk)
 
 In your scene logic, you just need two arguments: textLines and nameTextLines. This is the array of strings corresponding to the order of the conversation.
 
