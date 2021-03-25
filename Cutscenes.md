@@ -53,7 +53,7 @@ Use:
 
 `this.scene.launch('sceneKey', {data to pass into create function of launched scene})`
 
-Example: ![http://prntscr.com/10venbl]([Picture](http://prntscr.com/10venbl))
+Example: [Picture](http://prntscr.com/10venbl)
 
 In the create function of that launched scene, you will need to object destructure all arguments and set them as variables to use in your scene. Then you just need to make logic for the scene. 
 
@@ -61,23 +61,23 @@ Example: ![http://prntscr.com/10vegxk]([Picture](http://prntscr.com/10vegxk))
 
 In your scene logic, you just need two arguments: textLines and nameTextLines. This is the array of strings corresponding to the order of the conversation.
 
-Example: ![http://prntscr.com/10vehww]([Picture](http://prntscr.com/10vehww))
+Example: [Picture](http://prntscr.com/10vehww)
 
 After those are made, import and call the generateDialogueUI function from the cutscenes.js. Call it, passing in textLines and nameTextLines as arguments. Then call advanceDialogue with the appropriate arguments. 
 
-Example: ![http://prntscr.com/10venr4]([Picture](http://prntscr.com/10venr4))
+Example: [Picture](http://prntscr.com/10venr4)
 
 The last thing you need is an addText function. This will cycle through your text lines for you with every click (the event listener is made in advanceDialogue function.) After the text is done, it will destroy the event listener and exit the scene. In the example below, that is done with a function called endScene.
 
-Example: ![http://prntscr.com/10veo5v]([Picture](http://prntscr.com/10veo5v))
+Example: [Picture](http://prntscr.com/10veo5v)
 
 Almost lastly, you need a way to control the flow of your scene. If you want to use animations and such, I couldn't figure out a way to do that in between the dialogue, so the endScene is what controls my logic of when to play the animations and such. 
 
-Example: ![http://prntscr.com/10verwz]([Picture](http://prntscr.com/10verwz))
+Example: [Picture](http://prntscr.com/10verwz)
 
 And finally, you need a function to transition out of the dialogue scene. All it needs to do is emit an event called 'tutorialEnd' in FgScene, which will tell FgScene that the dialogue is over. And then you need to stop the dialogue scene
 
-Example: ![http://prntscr.com/10veusk]([Picture](http://prntscr.com/10veusk))
+Example: [Picture](http://prntscr.com/10veusk)
 
 FgScene is already set up to take care of the rest!
 http://prntscr.com/10vev3i
