@@ -19,11 +19,15 @@ You will receive your rewards during the rewards dialogue. This is based on the 
 
 ## How to actually add a quest
 
+### Making your NPC 
+
 Now that you understand the flow, adding the quest should be slightly easier. The first step is to make the NPC and add it to the NPC group in the scene. This needs to be done in the scene where the NPC will show up. ezpz. The NPC should be initialized and you need to use the .setName method on it in order to give it a name. **The name needs to match the questKey in your quest object.** This NPC's name is what determines your quest. It is important that it matches properly. 
 
 Example: 
 
 ![https://i.imgur.com/VE0VyoA.png](https://i.imgur.com/VE0VyoA.png)
+
+### Making your quest object
 
 Once this is done, you will need to actually make the quest object. This needs to be added to the src/quests/quests.js file. You will need to add to the current quest object (aka add a comma and a new key/value pair at the bottom). The key is the quest key that your quest will be called by. It should be the same as the name of your NPC. Its value pair is going to be an object with multiple keys, as shown below
 
@@ -51,4 +55,26 @@ Once this is done, you will need to actually make the quest object. This needs t
 
 }
 
+Example: 
+
+![https://i.imgur.com/I462Fu0.png](https://i.imgur.com/I462Fu0.png)
+
+### Making your setup and update functions
+
+Once you're done with the quest object, you'll need to make a new .js file for the setup/upgrade functions in your quest (this can be in one file). 
+
+The set up function needs to, essentially, set up your quest environment. You will need to initialize any trackers you'll be using to keep track of the progress, as well as any enemies, items, etc that you're requiring your player to handle. The "this" context of this function is going to be the quest class itself, so if you need access to the scene, you'll need to use
+`this.scene`
+and if you want to access the quest object, you'll need to use
+`this.quest`. 
+
+Examples: 
+
+Here we initialize the counter and spawn the enemy.
+![https://i.imgur.com/6DsVF3c.png](https://i.imgur.com/6DsVF3c.png)
+
+Here, we add it to the group and add the event emitter
+![https://i.imgur.com/4920QNU.png](https://i.imgur.com/4920QNU.png)
+
+The update function handles the tracking and completion of your quest. It follows the same "this" context as the set up function. 
 
