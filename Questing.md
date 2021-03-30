@@ -2,7 +2,9 @@
 
 The process is very simple, but first, let's understand the flow so that we can understand how it all works. (I am so sorry for this giant block of text).
 
-* Please note that all numbers listed here are subject to change
+Please note that all numbers listed here are subject to change
+
+Also note that when I say a quest is "completed", I mean that it has been handed in and the reward has been grabbed. If all of the objectives have been met but not yet handed in, it is not "completed"
 
 When you talk to an NPC, the interaction will test and see if that NPC has a name or not. If it does - that means it's an NPC that belongs to a quest. If not, it will play the generic NPC dialogue (that we haven't fully implemented yet, actually). This is done in the overlap in FgScene.
 
@@ -76,5 +78,45 @@ Here we initialize the counter and spawn the enemy.
 Here, we add it to the group and add the event emitter
 ![https://i.imgur.com/4920QNU.png](https://i.imgur.com/4920QNU.png)
 
-The update function handles the tracking and completion of your quest. It follows the same "this" context as the set up function. 
+The update function handles the tracking and completion of your quest. It follows the same "this" context as the set up function. This function needs to be able to keep track of when to set the keys of objectiveReqs to true and set it to true when the requirements have been met. 
 
+Example:
+
+Here, we can see that I just increment the enemiesKilled counter and check if it is equal to the total number of enemies or not. If not, I don't do anything. If it is, I set that objective to true.
+![https://i.imgur.com/AEUQlwb.png](https://i.imgur.com/AEUQlwb.png)
+
+Once you're done with your functions, export them and import them into your quests.js file and put the functions into your setup/update keys. 
+
+### Making the dialogue
+
+You're mostly done! This is the last step. You just need to make the dialogue for your quest. 
+
+To start off, you need to make a new .js file in scenes/dialogue folder (preferably with the name of your questKey as the name of the .js file). Once you've made it, it needs to have 6 different functions 
+
+*  one create function - which will direct the dialogue to its rightful dialogue.
+
+Example: 
+
+Here, I initialize all my variables. I use the data to pass in the number of enemies killed already for my incomplete quest dialogue. And then I check the quest[questKey].isStarted (this is the isStarted on our specific quest because npc.name === questKey). From here, it just checks - if quest isn't started yet, send to start quest dialogue. If it is started, but not handed in yet, send to incomplete dialogue. If it's already handed in, send to already done dialogue. 
+![https://i.imgur.com/v5Iiaoo.png](https://i.imgur.com/v5Iiaoo.png)
+
+
+* one function dialogue for starting/introducing the player to the quest (this is the same as any other dialogue, essentially. See cutscene guide for how to make a dialogue)
+
+* one function dialogue for incomplete quests (I use this one to tell the player how much more they need to do, but you could just simply say "You're not done yet!" and be done with it).
+
+* one function dialogue for completed quests (aka what he will say from then on after you hand in the quest)
+
+* One function to exit the cutscene. (This is the same generic one as in cutscene guide)
+
+* One function to emit the quest start event after the introduction dialogue is completed.
+
+It would look something like this:
+
+You only need to check if the game hasn't started yet and then emit the startQuest event in FgScene. Otherwise, you can exit the cutscene. (I added more else if/else statements because I anticipated using some animations, but ended up not. So those can be condensed to just a single else statement. 
+![https://i.imgur.com/5BCvBpZ.png](https://i.imgur.com/5BCvBpZ.png)
+
+
+## Congrats!
+
+You've made your first quest!
