@@ -101,7 +101,7 @@ Here, I initialize all my variables. I use the data to pass in the number of ene
 ![https://i.imgur.com/v5Iiaoo.png](https://i.imgur.com/v5Iiaoo.png)
 
 
-* one function dialogue for starting/introducing the player to the quest (this is the same as any other dialogue, essentially. See cutscene guide for how to make a dialogue)
+* one function dialogue for starting/introducing the player to the quest (this is the same as any other dialogue, essentially. See [cutscene guide](https://github.com/FSA-LANdo-Calrissian/I-Am-Robot/wiki/Cutscenes) for how to make a dialogue)
 
 * one function dialogue for incomplete quests (I use this one to tell the player how much more they need to do, but you could just simply say "You're not done yet!" and be done with it).
 
