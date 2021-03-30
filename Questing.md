@@ -27,27 +27,29 @@ Example:
 
 Once this is done, you will need to actually make the quest object. This needs to be added to the src/quests/quests.js file. You will need to add to the current quest object (aka add a comma and a new key/value pair at the bottom). The key is the quest key that your quest will be called by. It should be the same as the name of your NPC. Its value pair is going to be an object with multiple keys, as shown below
 `
-{
 
-key: [string -> your quest key goes here. The same one as the key for this overall object and the name of your NPC],
+`{`
 
-title: [string -> Your title goes here. Currently unused at the moment. Probably used for future UI purposes],
+`key: [string -> your quest key goes here. The same one as the key for this overall object and the name of your NPC],`
 
-reward: [ array of strings -> The rewards for completing the quest. Currently, only logic is added in for potions and iron, but more can be added easily],
+`title: [string -> Your title goes here. Currently unused at the moment. Probably used for future UI purposes],`
 
-description: [ string -> A brief description of the quest. Not yet used, but probably for UI purposes, as well],
+`reward: [ array of strings -> The rewards for completing the quest. Currently, only logic is added in for potions and iron, but more can be added easily],`
 
-objectiveReqs: [ object -> An object with key/value pairs for each objective and their completion status. All the keys will be the objectives, such as enemiesCleared or itemsGrabbed etc..., and all value pairs will be initialized to false (because they're not completed yet)],
+`description: [ string -> A brief description of the quest. Not yet used, but probably for UI purposes, as well],`
 
-isStarted: false [Needs to be initialized to false. This is used to check if you've already started this quest, so it doesn't start again. Also used in dialogue logic],
+`objectiveReqs: [ object -> An object with key/value pairs for each objective and their completion status. All the keys will be the objectives, such as enemiesCleared or itemsGrabbed etc..., and all value pairs will be initialized to false (because they're not completed yet)],`
 
-isCompleted: false [Same as above],
+`isStarted: false [Needs to be initialized to false. This is used to check if you've already started this quest, so it doesn't start again. Also used in dialogue logic],`
 
-setUp: [array of functions -> All the function logic to set up your quest goes here. Set up functions will be described in more details later],
+`isCompleted: false [Same as above],`
 
-update: [array of functions -> All function logic for quest updates go here. Will also go into more detail about this later],
+`setUp: [array of functions -> All the function logic to set up your quest goes here. Set up functions will be described in more details later],`
 
-requirements: [Not implemented yet. I'm thinking it will be an object with key/value pairs of something like level: 8, weapon: fireball where the key is the thing we'll look at and the value is the requirement.]
-}
+`update: [array of functions -> All function logic for quest updates go here. Will also go into more detail about this later],`
+
+`requirements: [Not implemented yet. I'm thinking it will be an object with key/value pairs of something like level: 8, weapon: fireball where the key is the thing we'll look at and the value is the requirement.]`
+`}`
+
 `
 
