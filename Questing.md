@@ -119,4 +119,4 @@ You only need to check if the game hasn't started yet and then emit the startQue
 
 ## Congrats!
 
-You've made your first quest!
+You've made your first quest! Don't forget to add any scenes to the index.js file. 
