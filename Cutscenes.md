@@ -1,7 +1,7 @@
 # So you wanna add a cutscene to this project?
 
 The cutscenes are divided into a bunch of helper functions, located in cutscenes.js
-In there, you'll see 3 helper functions: freeze(), generateDialogueUI, advanceDialogue()
+In there, you'll see 2 helper functions: freeze(), dialogueHelper()
 
 ### Freeze
 
