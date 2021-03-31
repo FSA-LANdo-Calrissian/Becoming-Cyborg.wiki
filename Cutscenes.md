@@ -8,37 +8,13 @@ In there, you'll see 3 helper functions: freeze(), generateDialogueUI, advanceDi
 Params: player, scene
 Pass in the player object (usually "this.player") and the scene (usually just "this") and it'll prevent the character from moving. This is needed at the start of every dialogue scene.
 
-### generateDialogueUI
+### helperDialogue
 
-Helper function to create the text box and the text for the dialogue. Needs to be imported and called with .call(this, arg1, arg2, etc). 
+Helper function that we use to shift through each of the dialogue lines. It needs to be .call-ed from your tutorial scene.
 
-Params: textLines, nameTextLines, Xoffset (default 0), Yoffset (default 0)
-
-textLines: An array of strings. Each index of the array is a line of the dialogue.
-
-nameTextLines: An array of strings corresponding to the speaker of each line of the dialogue. Each index should match the textLines index for the speaker (eg: If Mr. Robot is speaking index 4 of textLines, index 4 of nameTextLines should also be Mr. Robot)
-
-Xoffset/Yoffset: The X/Y values to offset the position of the text box by. Default is 0. Used when the text box spawns off camera. 
-
-### advanceDialogue
-
-Helper function to advance through the text in a dialogue. Needs to be imported and called with .call(this, arg1, arg2, etc).
-
-Params: i, textLines, textBox, nameText, nameTextLines, dialogueText
-
-i: int -> The index to start iterating through the dialogue at. Generally 0
-
-textLines: Array of strings. Same as above.
-
-textBox: The textBox object (should be this.textBox)
-
-nameText: Which name to display on the text box as the speaker. (should be this.nameText)
-
-nameTextLines: Array of strings. Same as in above function.
-
-dialogueText: Which text to display on the text box in regards to what is being said. (Should be this.dialogueText)
-
-The values that say "should be this.xyz" is because the minimap relies on this name to ignore it (aka not make it show up on minimap).
+Params: textLines, nameTextLines,
+textLines: Array of strings -> The order of dialogue to iterate through for your scene
+nameTextLines: Array of strings -> The name to place for that dialogue. Needs to be the same length as textLines above.
 
 
 ***
@@ -61,15 +37,11 @@ Example: [Picture](http://prntscr.com/10vegxk)
 
 In your scene logic, you just need two arguments: textLines and nameTextLines. This is the array of strings corresponding to the order of the conversation.
 
-Example: [Picture](http://prntscr.com/10vehww)
+Example: [Picture](http://prntscr.com/110asmr)
 
-After those are made, import and call the generateDialogueUI function from the cutscenes.js. Call it, passing in textLines and nameTextLines as arguments. Then call advanceDialogue with the appropriate arguments. 
+After those are made, import and call the dialogueHelper function from the cutscenes.js. Call it, passing in this, textLines, and nameTextLines as arguments. 
 
-Example: [Picture](http://prntscr.com/10venr4)
-
-The last thing you need is an addText function. This will cycle through your text lines for you with every click (the event listener is made in advanceDialogue function.) After the text is done, it will destroy the event listener and exit the scene. In the example below, that is done with a function called endScene.
-
-Example: [Picture](http://prntscr.com/10veo5v)
+Example: [Picture](http://prntscr.com/110apqi)
 
 Almost lastly, you need a way to control the flow of your scene. If you want to use animations and such, I couldn't figure out a way to do that in between the dialogue, so the endScene is what controls my logic of when to play the animations and such. 
 
