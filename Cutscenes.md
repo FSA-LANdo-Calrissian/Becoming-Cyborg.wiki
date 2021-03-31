@@ -8,7 +8,7 @@ In there, you'll see 2 helper functions: freeze(), dialogueHelper()
 Params: player, scene
 Pass in the player object (usually "this.player") and the scene (usually just "this") and it'll prevent the character from moving. This is needed at the start of every dialogue scene.
 
-### helperDialogue
+### dialogueHelper
 
 Helper function that we use to shift through each of the dialogue lines. It needs to be .call-ed from your tutorial scene.
 
